@@ -1,44 +1,42 @@
-package olsevskis;
-
 public abstract class Pokemons {
     private String vards;
-    private String treneris;
+    private String trenerisVards;
     private int limenis;
-    private int hp;
-    private int maxHp;
+    private int dzivibas;
+    private int maxDzivibas;
     private boolean paralizets;
 
-    public Pokemons(String vards, String treneris, int limenis) {
+    public Pokemons(String vards, String trenerisVards, int limenis) {
         this.vards = vards;
-        this.treneris = treneris;
+        this.trenerisVards = trenerisVards;
         this.limenis = limenis;
-        this.maxHp = 50 + limenis * 10;
-        this.hp = this.maxHp;
+        this.maxDzivibas = 50 + limenis * 10;
+        this.dzivibas = maxDzivibas;
         this.paralizets = false;
     }
 
-    // abstraktās metodes - katra apakšklase tās realizē savādāk
     public abstract String uzbrukt(Pokemons pretinieks);
+
     public abstract String runat();
 
     public boolean izvairities() {
-        return Math.random() < 0.20;
+        return Math.random() < 0.2;
     }
 
     public void sanemtBojajumus(int bojajumi) {
-        setHp(hp - bojajumi);
+        setDzivibas(dzivibas - bojajumi);
     }
 
     public String dziedet() {
-        int vecaisHp = hp;
-        setHp(hp + 20);
-        return vards + " izdziedēja " + (hp - vecaisHp) + " HP.";
+        int vecasDzivibas = dzivibas;
+        setDzivibas(dzivibas + 20);
+        return vards + " izdziedēja " + (dzivibas - vecasDzivibas) + " dzīvības.";
     }
 
     public String attistit() {
         limenis++;
-        maxHp += 10;
-        hp = maxHp;
+        maxDzivibas += 10;
+        dzivibas = maxDzivibas;
         return vards + " attīstījās! Jaunais līmenis: " + limenis;
     }
 
@@ -54,30 +52,30 @@ public abstract class Pokemons {
         return vards;
     }
 
-    public String getTreneris() {
-        return treneris;
+    public String getTrenerisVards() {
+        return trenerisVards;
     }
 
     public int getLimenis() {
         return limenis;
     }
 
-    public int getHp() {
-        return hp;
+    public int getDzivibas() {
+        return dzivibas;
     }
 
-    public void setHp(int hp) {
-        if (hp < 0) {
-            this.hp = 0;
-        } else if (hp > maxHp) {
-            this.hp = maxHp;
+    public void setDzivibas(int dzivibas) {
+        if (dzivibas < 0) {
+            this.dzivibas = 0;
+        } else if (dzivibas > maxDzivibas) {
+            this.dzivibas = maxDzivibas;
         } else {
-            this.hp = hp;
+            this.dzivibas = dzivibas;
         }
     }
 
     public boolean isDzivs() {
-        return hp > 0;
+        return dzivibas > 0;
     }
 
     public boolean isParalizets() {
@@ -90,7 +88,7 @@ public abstract class Pokemons {
 
     @Override
     public String toString() {
-        return vards + " (treneris: " + treneris + ", līmenis " + limenis
-                + ", HP " + hp + "/" + maxHp + ")";
+        return vards + " (treneris: " + trenerisVards + ", līmenis " + limenis
+                + ", dzīvības " + dzivibas + "/" + maxDzivibas + ")";
     }
 }
