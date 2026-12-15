@@ -1,3 +1,5 @@
+package olsevskis;
+
 public abstract class Pokemons {
     private String vards;
     private String trenerisVards;
