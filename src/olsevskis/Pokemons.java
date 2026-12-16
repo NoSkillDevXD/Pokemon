@@ -1,96 +1,135 @@
 package olsevskis;
 
+// Bāzes klase ar abstrakciju pati par sevi nav pilna dod kopīgo pamatu visiem Pokemoniem
 public abstract class Pokemons {
-    private String vards;
-    private String trenerisVards;
-    private int limenis;
-    private int dzivibas;
-    private int maxDzivibas;
-    private boolean paralizets;
+	// Iekapsulētie lauki slēpti no ārpuses
+	private String vards;
+	private int limenis;
+	private int dzivibas;
+	private int maxDzivibas;
+	private boolean paralizets;
+	private boolean gatavsIzvairities;
 
-    public Pokemons(String vards, String trenerisVards, int limenis) {
-        this.vards = vards;
-        this.trenerisVards = trenerisVards;
-        this.limenis = limenis;
-        this.maxDzivibas = 50 + limenis * 10;
-        this.dzivibas = maxDzivibas;
-        this.paralizets = false;
-    }
+	public Pokemons(String vards, int limenis) {
+		this.vards = vards;
+		this.limenis = limenis;
+		this.maxDzivibas = 50 + limenis * 10;
+		this.dzivibas = maxDzivibas;
+		this.paralizets = false;
+		this.gatavsIzvairities = false;
+	}
 
-    public abstract String uzbrukt(Pokemons pretinieks);
+	public int getParastaisDmg() {
+		return 8 + limenis * 2;
+	}
 
-    public abstract String runat();
+	// Abstraktās metodes katram Pokemonu tipam savs īpašais gājiens
+	public abstract String getAbilityNosaukums();
 
-    public boolean izvairities() {
-        return Math.random() < 0.2;
-    }
+	public abstract int getAbilityDmg();
 
-    public void sanemtBojajumus(int bojajumi) {
-        setDzivibas(dzivibas - bojajumi);
-    }
+	public String parastsSitiens(Pokemons pretinieks) {
+		if (izlaistGajienu()) {
+			return vards + " ir paralizēts un izlaiž gājienu!";
+		}
+		if (pretinieks.izvairities()) {
+			return pretinieks.getVards() + " izvairījās no Hit!";
+		}
+		int bojajumi = getParastaisDmg();
+		pretinieks.sanemtBojajumus(bojajumi);
+		return vards + " veic Hit un nodara " + bojajumi + " dmg!";
+	}
 
-    public String dziedet() {
-        int vecasDzivibas = dzivibas;
-        setDzivibas(dzivibas + 20);
-        return vards + " izdziedēja " + (dzivibas - vecasDzivibas) + " dzīvības.";
-    }
+	public abstract String uzbrukt(Pokemons pretinieks);
 
-    public String attistit() {
-        limenis++;
-        maxDzivibas += 10;
-        dzivibas = maxDzivibas;
-        return vards + " attīstījās! Jaunais līmenis: " + limenis;
-    }
+	public abstract String runat();
 
-    public boolean izlaistGajienu() {
-        if (paralizets) {
-            paralizets = false;
-            return true;
-        }
-        return false;
-    }
+	public boolean izvairities() {
+		if (gatavsIzvairities) {
+			gatavsIzvairities = false;
+			return Math.random() < 0.75;
+		}
+		return Math.random() < 0.2;
+	}
 
-    public String getVards() {
-        return vards;
-    }
+	public void sanemtBojajumus(int bojajumi) {
+		setDzivibas(dzivibas - bojajumi);
+	}
 
-    public String getTrenerisVards() {
-        return trenerisVards;
-    }
+	public String dziedet() {
+		int vecasDzivibas = dzivibas;
+		setDzivibas(dzivibas + 20);
+		return vards + " izdziedēja " + (dzivibas - vecasDzivibas) + " dzīvības.";
+	}
 
-    public int getLimenis() {
-        return limenis;
-    }
+	public String attistit() {
+		limenis++;
+		maxDzivibas += 10;
+		dzivibas = maxDzivibas;
+		return vards + " attīstījās! Jaunais līmenis: " + limenis;
+	}
 
-    public int getDzivibas() {
-        return dzivibas;
-    }
+	public boolean izlaistGajienu() {
+		if (paralizets) {
+			paralizets = false;
+			return true;
+		}
+		return false;
+	}
 
-    public void setDzivibas(int dzivibas) {
-        if (dzivibas < 0) {
-            this.dzivibas = 0;
-        } else if (dzivibas > maxDzivibas) {
-            this.dzivibas = maxDzivibas;
-        } else {
-            this.dzivibas = dzivibas;
-        }
-    }
+	public String getVards() {
+		return vards;
+	}
 
-    public boolean isDzivs() {
-        return dzivibas > 0;
-    }
+	public int getLimenis() {
+		return limenis;
+	}
 
-    public boolean isParalizets() {
-        return paralizets;
-    }
+	public int getDzivibas() {
+		return dzivibas;
+	}
 
-    public void setParalizets(boolean paralizets) {
-        this.paralizets = paralizets;
-    }
+	public int getMaxDzivibas() {
+		return maxDzivibas;
+	}
 
-    @Override
-    public String toString() {
-        return vards + " (treneris: " + trenerisVards + ", līmenis " + limenis
-                + ", dzīvības " + dzivibas + "/" + maxDzivibas + ")";
-    }
+	public void setDzivibas(int dzivibas) {
+		if (dzivibas < 0) {
+			this.dzivibas = 0;
+		} else if (dzivibas > maxDzivibas) {
+			this.dzivibas = maxDzivibas;
+		} else {
+			this.dzivibas = dzivibas;
+		}
+	}
+
+	public boolean isDzivs() {
+		return dzivibas > 0;
+	}
+
+	public boolean isParalizets() {
+		return paralizets;
+	}
+
+	public void setParalizets(boolean paralizets) {
+		this.paralizets = paralizets;
+	}
+
+	public boolean isGatavsIzvairities() {
+		return gatavsIzvairities;
+	}
+
+	public void setGatavsIzvairities(boolean gatavsIzvairities) {
+		this.gatavsIzvairities = gatavsIzvairities;
+	}
+
+	public String getStatistikaRinda() {
+		return "HP: " + dzivibas + "/" + maxDzivibas + " | Hit: " + getParastaisDmg() + " | Ability ("
+				+ getAbilityNosaukums() + "): " + getAbilityDmg();
+	}
+
+	@Override
+	public String toString() {
+		return vards + " [Lv." + limenis + "] (" + getStatistikaRinda() + ")";
+	}
 }
