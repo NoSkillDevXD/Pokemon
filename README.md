@@ -1,6 +1,5 @@
 # Pokemon
-Objektorientēta Java programma par Pokemoniem (JOptionPane grafiskais interfeiss).
-
+Objektorientēta Java programma par Pokemoniem.
 ## Klases
 - Pokemons – abstrakta bāzes klase
 - ElektriskaisP – apakšklase
